@@ -18,11 +18,12 @@ public class Day1 {
         String body = """
             {
               "model": "deepseek-chat",
-              "temperature": 1.0,
+              "temperature": 0.3,
               "messages": [
                 {"role": "system", "content": "你是一个云平台运维助手"},
                 {"role": "user", "content": "云盘挂载失败一般有哪些原因？"}
-              ]
+              ],
+              "stream": true
             }
             """;
 
