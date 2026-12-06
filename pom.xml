@@ -14,7 +14,12 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <!-- 第 1 周只用 JDK 自带的 HttpClient，暂时不需要任何依赖 -->
     <dependencies>
+        <!-- JSON 解析：把模型返回的字符串变成可以按字段取值的树 -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.18.2</version>
+        </dependency>
     </dependencies>
 </project>
