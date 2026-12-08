@@ -42,6 +42,11 @@
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-deepseek</artifactId>
         </dependency>
+        <!-- Day7：文本转向量（embedding）。百炼兼容 OpenAI 接口，所以用 OpenAI 模块，地址指向百炼 -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-openai</artifactId>
+        </dependency>
 
         <!-- JSON 解析：把模型返回的字符串变成可以按字段取值的树 -->
         <dependency>

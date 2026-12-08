@@ -3,6 +3,22 @@ spring:
     web-application-type: none   # 不启动 Web 服务器，跑完就退出
     banner-mode: off
   ai:
+    # 同时引入了 DeepSeek 和 OpenAI 两个模块，要明确告诉 Spring 每种能力用哪家，否则会有两个 ChatModel 打架
+    model:
+      chat: deepseek          # 对话用 DeepSeek
+      embedding: openai       # 向量化用 OpenAI 兼容接口（实际地址指向百炼）
+      image: none             # OpenAI 模块的其他能力都关掉
+      moderation: none
+      decision: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      embedding:
+        api-key: ${DASHSCOPE_API_KEY:}   # 冒号后为空：没设环境变量时 Day6 也能启动
+        base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+        model: text-embedding-v4
+        dimensions: 1024
     deepseek:
       api-key: ${DEEPSEEK_API_KEY}   # 从环境变量读，绝不写死
       chat:
