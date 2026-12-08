@@ -1,0 +1,16 @@
+spring:
+  main:
+    web-application-type: none   # 不启动 Web 服务器，跑完就退出
+    banner-mode: off
+  ai:
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY}   # 从环境变量读，绝不写死
+      chat:
+        model: deepseek-chat
+        temperature: 0
+
+logging:
+  level:
+    root: warn
+    # 打开后能看到 ChatClient 发出的请求和收到的响应
+    org.springframework.ai.chat.client.advisor: debug
