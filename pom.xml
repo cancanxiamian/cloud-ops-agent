@@ -47,6 +47,11 @@
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-openai</artifactId>
         </dependency>
+        <!-- Day7b：向量库。SimpleVectorStore 是放在内存里的简易实现，学习用，重启就没了 -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-vector-store</artifactId>
+        </dependency>
 
         <!-- JSON 解析：把模型返回的字符串变成可以按字段取值的树 -->
         <dependency>
