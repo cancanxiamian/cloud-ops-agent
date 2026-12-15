@@ -111,7 +111,7 @@ public class Day7bRetrieval {
     /**
      * 按 "## " / "### " 标题把一篇文档切成多块，每块前面补上文档大标题。
      */
-    static List<Document> splitByHeading(Document doc) {
+    public static List<Document> splitByHeading(Document doc) {
         String text = doc.getText();
         Object source = doc.getMetadata().get("source");
 

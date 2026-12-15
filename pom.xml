@@ -52,6 +52,11 @@
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-vector-store</artifactId>
         </dependency>
+        <!-- Day7c：QuestionAnswerAdvisor，框架自带的 RAG：自动检索 + 把资料拼进提示词 -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-vector-store-advisor</artifactId>
+        </dependency>
 
         <!-- JSON 解析：把模型返回的字符串变成可以按字段取值的树 -->
         <dependency>
