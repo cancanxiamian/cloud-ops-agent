@@ -70,38 +70,38 @@ public class Day7cRag {
                     "云主机可以热迁移吗？");                         // 手册里没有，看模型会不会编
 
             for (String question : questions) {
-//                System.out.println("\n==================== 问题：" + question);
-//
-//                // ===== 第一遍：不带资料，直接问 =====
-//                String plain = chatClient.prompt()
-//                        .user(question)
-//                        .call().content();
-//                System.out.println("\n----- 不带资料的回答 -----\n" + plain);
-//
-//                // ===== 第二遍：先检索，再带着资料问 =====
-//                List<Document> docs = store.similaritySearch(
-//                        SearchRequest.builder().similarityThreshold(0.6)
-//                                .query(question).topK(3).build());
-//
-//                // TODO 1：把检索到的块拼成一个字符串，每块前面带上来源文件，块和块之间空一行。拼出来大概长这样：
-//                //   【来源：云盘任务卡住排查.md】
-//                //   【云盘任务卡住排查手册】 ## 现象 ...
-//                //
-//                //   【来源：云盘挂载失败排查.md】
-//                //   ...
-//                StringBuilder context = new StringBuilder();
-//                for (Document d : docs) {
-//                    // 在这里 append：来源（d.getMetadata().get("source")）、正文（d.getText()）、空行
-//                    context.append("【来源：").append(d.getMetadata().get("source")).append("】\n")
-//                            .append(d.getText()).append("\n\n");
-//                }
-//                System.out.println("\n----- 塞给模型的资料 -----\n" + context);
-//
-//                String withRag = chatClient.prompt()
-//                        .system(SYSTEM)
-//                        .user("参考资料：\n" + context + "\n问题：" + question)
-//                        .call().content();
-//                System.out.println("\n----- 带资料的回答 -----\n" + withRag);
+                System.out.println("\n==================== 问题：" + question);
+
+                // ===== 第一遍：不带资料，直接问 =====
+                String plain = chatClient.prompt()
+                        .user(question)
+                        .call().content();
+                System.out.println("\n----- 不带资料的回答 -----\n" + plain);
+
+                // ===== 第二遍：先检索，再带着资料问 =====
+                List<Document> docs = store.similaritySearch(
+                        SearchRequest.builder().similarityThreshold(0.6)
+                                .query(question).topK(3).build());
+
+                // TODO 1：把检索到的块拼成一个字符串，每块前面带上来源文件，块和块之间空一行。拼出来大概长这样：
+                //   【来源：云盘任务卡住排查.md】
+                //   【云盘任务卡住排查手册】 ## 现象 ...
+                //
+                //   【来源：云盘挂载失败排查.md】
+                //   ...
+                StringBuilder context = new StringBuilder();
+                for (Document d : docs) {
+                    // 在这里 append：来源（d.getMetadata().get("source")）、正文（d.getText()）、空行
+                    context.append("【来源：").append(d.getMetadata().get("source")).append("】\n")
+                            .append(d.getText()).append("\n\n");
+                }
+                System.out.println("\n----- 塞给模型的资料 -----\n" + context);
+
+                String withRag = chatClient.prompt()
+                        .system(SYSTEM)
+                        .user("参考资料：\n" + context + "\n问题：" + question)
+                        .call().content();
+                System.out.println("\n----- 带资料的回答 -----\n" + withRag);
 
                 // ===== 第三遍：让框架自动做 RAG =====
                 // QuestionAnswerAdvisor 会在请求发给模型之前：拿用户问题去检索 → 把检索结果拼进提示词。
