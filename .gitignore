@@ -19,3 +19,6 @@ application-real.properties
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# 控制台输出（IDEA 运行时保存的日志）
+logs/
