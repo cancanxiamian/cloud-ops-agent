@@ -99,6 +99,11 @@ public class Day8aRetrievalEval {
     public static Result evaluate(VectorStore store, EvalCase c, String query) {
         List<Document> docs = store.similaritySearch(
                 SearchRequest.builder().query(query).topK(TOP_K).build());
+        return judge(c, docs);
+    }
+
+    /** 只判分，不检索：docs 已经排好序，看标准答案排第几。8c 重排之后用这个 */
+    public static Result judge(EvalCase c, List<Document> docs) {
         double top1Score = docs.isEmpty() ? 0 : docs.get(0).getScore();
         String top1Desc = docs.isEmpty() ? "（无）" : docs.get(0).getMetadata().get("source")
                 + " / " + docs.get(0).getText().lines().skip(1).findFirst().orElse("");
