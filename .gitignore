@@ -22,3 +22,6 @@ Thumbs.db
 
 # 控制台输出（IDEA 运行时保存的日志）
 logs/
+
+# 程序运行时存的进度文件（Day9c 起）
+data/

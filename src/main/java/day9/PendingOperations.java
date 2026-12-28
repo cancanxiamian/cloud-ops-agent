@@ -29,6 +29,13 @@ public class PendingOperations {
         return new ArrayList<>(operations.values());
     }
 
+    /** 重启后把存下来的单子放回来，编号原样保留。新单子的编号接着往后排，避免撞号 */
+    public void restore(PendingOperation op) {
+        operations.put(op.id(), op);
+        int number = Integer.parseInt(op.id().substring("op-".length()));
+        nextId = Math.max(nextId, number + 1);
+    }
+
     /** 处理完就删掉，防止同一张单子被执行两次 */
     public void remove(String id) {
         operations.remove(id);
