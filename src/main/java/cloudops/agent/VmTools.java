@@ -42,6 +42,6 @@ public class VmTools {
             return "没有找到云主机 " + vmName;
         }
         Approval approval = approvalStore.submit(taskId, vmName, reason);
-        return "已登记关机申请，编号 " + approval.id() + "。云主机还没有关机，正在等待人工确认";
+        return "已登记关机申请，编号 " + approval.getId() + "。云主机还没有关机，正在等待人工确认";
     }
 }

@@ -1,4 +1,7 @@
 spring:
+  autoconfigure:
+    # Day1-Day9 不用数据库。不关掉的话，Spring 发现有数据库依赖却没配地址，会启动失败
+    exclude: org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
   main:
     web-application-type: none   # 不启动 Web 服务器，跑完就退出
     banner-mode: off

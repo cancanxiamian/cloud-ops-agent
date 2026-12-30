@@ -3,3 +3,6 @@ POST http://localhost:8080/api/tasks
 Content-Type: application/json
 
 {"question": "web-server-01 要做维护，帮我关机"}
+
+### 查询任务（把任务号换成上面返回的 taskId）
+GET http://localhost:8080/api/tasks/task-换成你的任务号
