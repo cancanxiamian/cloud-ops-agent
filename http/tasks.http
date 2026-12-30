@@ -1,0 +1,5 @@
+### 发起任务
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{"question": "web-server-01 要做维护，帮我关机"}

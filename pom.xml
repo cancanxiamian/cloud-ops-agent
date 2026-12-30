@@ -58,6 +58,12 @@
             <artifactId>spring-ai-vector-store-advisor</artifactId>
         </dependency>
 
+        <!-- 主项目：提供 HTTP 接口。Day1-Day9 在 application.yml 里关掉了 Web，不受影响 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
         <!-- JSON 解析：把模型返回的字符串变成可以按字段取值的树 -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>

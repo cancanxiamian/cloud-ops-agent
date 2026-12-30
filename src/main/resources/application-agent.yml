@@ -1,0 +1,13 @@
+# 主项目（cloudops 包）专用配置，CloudOpsApplication 启动时自动加载，会覆盖 application.yml 里的同名项
+spring:
+  main:
+    web-application-type: servlet   # 主项目要提供接口，把 Web 服务器打开
+  servlet:
+    encoding:
+      force: true                   # 响应头带上 UTF-8，避免命令行里中文乱码
+server:
+  address: 127.0.0.1                # 只允许本机访问，现在还没有登录校验
+  port: 8080
+logging:
+  level:
+    cloudops: info
